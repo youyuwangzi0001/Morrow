@@ -1,0 +1,63 @@
+.browser-dock {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  width: 420px;
+  min-width: 320px;
+  max-width: min(960px, 68vw);
+  height: 100%;
+  min-height: 0;
+  border-left: 1px solid var(--line-gold);
+  background: var(--bg-elev);
+  animation: browser-dock-in var(--dur-slow) var(--ease-out);
+  container-type: inline-size;
+}
+.browser-dock > .browser-surface {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.browser-dock-resizer {
+  z-index: 199;
+}
+.browser-dock-resizer:hover ~ .browser-dock, .browser-dock-resizer:focus-visible ~ .browser-dock, .browser-dock-resizer.is-dragging ~ .browser-dock {
+  border-left-color: transparent;
+}
+.browser-dock.is-hidden {
+  display: none;
+}
+body.is-browser-dock-open .app-main > .canvas-root:not(.browser-dock), body.is-browser-dock-open .canvas-resizer {
+  display: none;
+}
+.app.is-sidechat-open .browser-dock, .app.is-sidechat-open .browser-dock-resizer {
+  display: none;
+}
+@keyframes browser-dock-in {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@media (max-width: 1000px) {
+  .browser-dock {
+    position: fixed;
+    inset: var(--titlebar-h, 44px) 0 0;
+    z-index: var(--z-overlay);
+    width: auto !important;
+    max-width: none;
+    min-width: 0;
+    border-left: 0;
+    animation: none;
+  }
+  .browser-dock-resizer {
+    display: none;
+  }
+  body.is-browser-dock-open .titlebar {
+    display: none;
+  }
+}
